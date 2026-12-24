@@ -1,6 +1,10 @@
 const languageButton = document.querySelector("#language");
 let french = false;
 const translations = {
+"Student dashboard for coursework, weighted grades, calendars and study sessions.":"Tableau de bord étudiant pour les travaux, les notes pondérées, le calendrier et les séances d’étude.",
+"Interactive Ottawa transit timetable explorer using official OC Transpo schedule data.":"Explorateur interactif des horaires de transport à Ottawa à partir des données officielles d’OC Transpo.",
+"AI-assisted learning prototype. The public demo saves data locally; optional API runs locally.":"Prototype d’apprentissage avec aide de l’IA. La démo enregistre les données localement ; l’API facultative s’exécute en local.",
+"AI-assisted learning prototype. Python processes a dated timetable snapshot; no live predictions.":"Prototype d’apprentissage avec aide de l’IA. Python traite un instantané daté des horaires, sans prévisions en direct.",
 "Work":"Projets","About":"À propos","Skip to projects":"Aller aux projets",
 "AVAILABLE FOR SUMMER 2027 CO-OP":"DISPONIBLE POUR UN STAGE COOP — ÉTÉ 2027",
 "Computer science student.":"Étudiante en informatique.",
