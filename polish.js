@@ -17,3 +17,21 @@
   const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { updateScroll(); ticking = false; }); } };
   window.addEventListener("scroll", schedule, { passive: true }); window.addEventListener("resize", schedule); updateScroll();
 })();
+// Realign project deep links after layout settles, unless the visitor intervenes.
+(() => {
+  const hash = location.hash;
+  if (!hash) return;
+  let userMoved = false;
+  const events = ["wheel", "touchstart", "pointerdown", "keydown"];
+  const cancel = () => { userMoved = true; };
+  events.forEach(type => window.addEventListener(type, cancel, {passive: true}));
+  window.addEventListener("load", () => {
+    window.setTimeout(() => {
+      events.forEach(type => window.removeEventListener(type, cancel));
+      if (userMoved || location.hash !== hash) return;
+      let target;
+      try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
+      if (target && target.classList.contains("project")) target.scrollIntoView({block: "start", behavior: "instant"});
+    }, 600);
+  }, {once: true});
+})();
