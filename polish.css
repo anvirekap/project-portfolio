@@ -1,0 +1,27 @@
+/* Orbital portfolio: layered surfaces, readable type and responsive motion. */
+:root{--bg:#070914;--panel:#111526;--line:#ffffff24;--text:#f5f4ff;--muted:#b5bbd0;--accent:#c4b5fd}
+body{background:radial-gradient(ellipse at 78% 8%,#29205a 0,transparent 36%),radial-gradient(ellipse at 4% 52%,#0a3440 0,transparent 35%),#070914;color:var(--text)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,#0009,transparent 80%)}
+header,main,footer{position:relative;z-index:1}header{position:sticky;top:0;z-index:10;background:#090b19d9;backdrop-filter:blur(20px);border-bottom:1px solid #ffffff20}nav a{color:#c8cce1;transition:color .2s}nav a:hover{color:white}.brand{color:white}
+button,.primary,.secondary{transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}button:hover,.primary:hover,.secondary:hover{transform:translateY(-2px)}.primary{background:linear-gradient(120deg,#eee9ff,#bba8ff);box-shadow:0 8px 30px #8d74ef40}.secondary{background:#ffffff08}
+.hero{min-height:clamp(560px,75vh,760px);border-bottom:1px solid #ffffff20}.hero-copy{max-width:650px}.hero h1{font-size:clamp(60px,9vw,120px);letter-spacing:-.075em;line-height:.92;text-wrap:balance}.hero .lead{color:#e1e2f2;line-height:1.45}.eyebrow{color:#c6b5ff;font-size:11px;letter-spacing:.18em}
+.orbit{filter:drop-shadow(0 0 55px #8068df55)}.orbit b{background:radial-gradient(circle at 32% 25%,#f1e9ff,#a996ff 20%,#5945b2 52%,#151034 78%);box-shadow:0 0 85px #8e79f299,inset -12px -18px 35px #080a24}
+section{padding:110px 0;scroll-margin-top:100px}.section-head{align-items:end;margin-bottom:28px}.section-head h2,#about h2{font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.06em;margin:12px 0}.projects{gap:20px}
+.project,.about-grid article{position:relative;overflow:hidden;background:linear-gradient(145deg,#1c2238e8,#0d1020eb);border:1px solid #ffffff20;border-radius:22px;box-shadow:0 18px 60px #0004;transition:transform .3s,border-color .3s,box-shadow .3s}.project:hover,.project:focus-within{transform:translateY(-5px);border-color:#bca9ff9e;box-shadow:0 24px 70px #0007}
+.project .visual{height:clamp(180px,22vw,290px);border:1px solid #ffffff19;border-radius:14px;overflow:hidden;background-color:#080b16}.project h3{font-size:clamp(23px,2.5vw,32px);letter-spacing:-.04em;margin:22px 0 8px}.tags{color:#c9b7ff;font-weight:600}.project p{line-height:1.65}.links{gap:10px 18px}.links a{text-underline-offset:5px}.links a:hover{color:#d6caff}
+#careerflow .visual{background:#f4f6fb url("assets/careerflow.png") center top/cover no-repeat}#careerflow .visual svg{display:none}
+details{border-top:1px solid #ffffff1c;padding-top:14px}summary{color:#d2c5ff;font-weight:600}details[open] summary{margin-bottom:10px}#filters button[aria-pressed=true]{background:#bba9ff;color:#15132a;border-color:#d4c8ff}
+.about-grid{gap:20px}.about-grid article{padding:28px}.about-grid h3{font-size:18px}.about-grid p{line-height:1.7}footer{border-top:1px solid #ffffff26;color:#a7aec5;padding-top:30px;padding-bottom:40px}
+dialog{background:linear-gradient(145deg,#1b2035,#0c0f20);box-shadow:0 30px 100px #000b;border:1px solid #bca9ff55}dialog::backdrop{background:#02040ccb;backdrop-filter:blur(8px)}dialog input{border-color:#ffffff38}#results a:hover,#results a:focus-visible{background:#ffffff10}
+@media(max-width:700px){header{padding:16px 5%;gap:10px}nav{gap:10px}.hero{min-height:560px;align-items:flex-start;padding:90px 0 60px}.hero-copy{max-width:100%}.hero h1{font-size:clamp(56px,13vw,82px)}.orbit{opacity:.2;width:80vw;right:-35%;top:55%}section{padding:72px 0;scroll-margin-top:130px}.section-head{align-items:start}.project .visual{height:220px}.about-grid article{padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Navigation progress and project capture treatments */
+.reading-progress{position:fixed;z-index:1000;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,#a78bfa,#64baff,#d3c5ff);transform:scaleX(0);transform-origin:left;pointer-events:none}
+nav a[aria-current="location"]{color:#e5d9ff;text-shadow:0 0 18px #a78bfa}
+.filter-status{margin:0 0 18px;color:#aaaac2;font-size:12px;letter-spacing:.06em}
+#careerflow .visual{background:#f4f6fb url("assets/careerflow.png") center/contain no-repeat}
+#fact-or-fiction .visual{background:#0b0d20 url("assets/fact-or-fiction.jpg") center/contain no-repeat}
+#fact-or-fiction .visual svg{display:none}
+
+.project{scroll-margin-top:100px}
+@media(max-width:700px){.project{scroll-margin-top:130px}}
